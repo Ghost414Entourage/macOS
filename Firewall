@@ -314,7 +314,20 @@ done
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+for item in /usr/sbin/*; do
+    if [ -f "$item" ]; then
+        sudo /usr/libexec/ApplicationFirewall/socketfilterfw --add "$item"
+    fi
+done
 
+
+
+
+for item in /usr/sbin/*; do
+    if [ -f "$item" ]; then
+        sudo /usr/libexec/ApplicationFirewall/socketfilterfw --blockapp "$item"
+    fi
+done
 
 
 
