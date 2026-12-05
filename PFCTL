@@ -124,6 +124,22 @@ block log proto { tcp, udp } to any port 540
 
 
 
+pass out quick inet proto tcp from port 49153:65535 to any port 443
+pass out quick inet proto tcp from any port 49153:65535 to any port 443
+
+block out quick proto udp all
+block in quick proto udp all
+
+
+
+block in log proto tcp to any port { 62078, 61616, 59777, 50051, 50000, 49666, 49152, 80, 53, 47808, 44818 }
+block in log proto udp to any port { 62078, 61616, 59777, 50051, 50000, 49666, 49152, 80, 53, 47808, 44818 }
+block out log proto tcp from any port { 62078, 61616, 59777, 50051, 50000, 49666, 49152, 80, 53, 47808, 44818 }
+block out log proto udp from any port { 62078, 61616, 59777, 50051, 50000, 49666, 49152, 80, 53, 47808, 44818 }
+
+
+
+
 ------------------------------------------------------------------------------------------------------------------------------
 
 
