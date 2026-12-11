@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>DNSSettings</key>
+            <dict>
+                <key>DNSProtocol</key>
+                <string>HTTPS</string>
+                <key>ServerAddresses</key>
+                <array>
+                    <string>89.233.43.71</string>
+                    <string>2a01:3a0:53:53::</string>
+                </array>
+                <key>ServerURL</key>
+                <string>https://unicast.uncensoreddns.org/dns-query</string>
+            </dict>
+            <key>PayloadDescription</key>
+            <string>Configures device to use UncensoredDNS Unicast Encrypted DNS over HTTPS</string>
+            <key>PayloadDisplayName</key>
+            <string>UncensoredDNS Unicast Encrypted DNS over HTTPS</string>
+            <key>PayloadIdentifier</key>
+            <string>com.apple.dnsSettings.managed.1d95a1c4-d5ab-415d-a2d9-a68c185269d0</string>
+            <key>PayloadType</key>
+            <string>com.apple.dnsSettings.managed</string>
+            <key>PayloadUUID</key>
+            <string>1D95A1C4-D5AB-415D-A2D9-A68C185269D0</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>ProhibitDisablement</key>
+            <false/>
+        </dict>
+    </array>
+    <key>PayloadDescription</key>
+    <string>Configures device to use UncensoredDNS Unicast over HTTPS
+Operated by UncensoredDNS.
+Server location: 🇩🇰 Copenhagen, Denmark.
+Autonomous system: AS9167.
+Filtering: no</string>
+    <key>PayloadDisplayName</key>
+    <string>UncensoredDNS Unicast Encrypted DNS over HTTPS</string>
+    <key>PayloadIdentifier</key>
+    <string>org.uncensoreddns.dns.unicast-https</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadScope</key>
+    <string>System</string>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>E72D47AE-E31F-4FA4-9EDE-D3937D330433</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>
