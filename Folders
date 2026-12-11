@@ -37,3 +37,5 @@ chmod -R u+w /path/to/directory
 sudo chflags -R schg /path/to/directory
 
 sudo chflags -R uchg .[^.]* *
+
+sudo find . -mindepth 1 -maxdepth 1 ! -name db -exec chflags -R uchg {} +
