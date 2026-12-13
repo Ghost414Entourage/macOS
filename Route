@@ -1,0 +1,30 @@
+sudo route -n flush 
+
+sudo route -n add default "gatewayip"
+
+route -n get default
+
+netstat -rn -f inet
+
+sudo route -n add -net 192.168.1.0/24 -interface en0
+
+sudo ifconfig set en0 DHCP
+
+netstat -rn -f inet6
+
+scutil --nwi 
+
+networksetup -getinfo Wi-Fi
+
+networksetup -setairportpower en0 on 
+
+nettop
+
+sudo networksetup -setdhcp "Wi-Fi"
+
+nettop -n -m tcp
+
+nettop -n -m udp
+
+
+
