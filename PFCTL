@@ -218,11 +218,55 @@ sudo tcpdump -e -n -i pflog0
 /var/log/pf.log
 
 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+sudo pfctl -vvsr | awk '/^@/{if(show)print rule "\n" counters;rule=$0;show=0} /Packets:/{counters=$0;if($0 ~ /Packets: [1-9][0-9]*/)show=1} END{if(show)print rule "\n" counters}'
 
 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+sudo pfctl -vvsr | awk '
+/^[[:space:]]*@/ {rule=$0}
+/Packets:[[:space:]]+[1-9][0-9]*/ {
+    print rule "\n" $0 "\n"
+}'
 
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
+sudo pfctl -vvsr | awk '
+/^[[:space:]]*@/ {rule=$0}
+/Packets:[[:space:]]+[1-9][0-9]*/ &&
+rule ~ /[[:space:]]block[[:space:]]/ {
+    print rule "\n" $0 "\n"
+}'
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+sudo pfctl -a '*' -vvsr | awk '
+/^[[:space:]]*@/ {rule=$0}
+/Packets:[[:space:]]+[1-9][0-9]*/ {
+    print rule "\n" $0 "\n"
+}'
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+sudo pfctl -vvsr | awk '
+/^[[:space:]]*@/ {rule=$0}
+/Packets:/ {
+    for(i=1;i<=NF;i++)
+        if($i=="Packets:")
+            printf "Hits: %-12s %s\n", $(i+1), rule
+}'
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+sudo pfctl -vvsr | awk '
+/^[[:space:]]*@/ {rule=$0}
+/Packets:/ && rule ~ / block / {
+    for(i=1;i<=NF;i++)
+        if($i=="Packets:" && $(i+1)>0)
+            printf "Hits: %-12s %s\n", $(i+1), rule
+}'
 
 
 -----------------------------------------------------------------------------------------------------------------------------
