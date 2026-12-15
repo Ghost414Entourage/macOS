@@ -7,20 +7,6 @@
     <array>
       <dict>
         <key>PayloadDisplayName</key>
-        <string>Allow AutoUnlock</string>
-        <key>PayloadIdentifier</key>
-        <string>mil.DISA.APPL-12-000001</string>
-        <key>PayloadType</key>
-        <string>com.apple.applicationaccess</string>
-        <key>PayloadUUID</key>
-        <string>4689AD04-A41B-4185-B987-ED69F8945F0C</string>
-        <key>PayloadVersion</key>
-        <integer>1</integer>
-        <key>allowAutoUnlock</key>
-        <false />
-      </dict>
-      <dict>
-        <key>PayloadDisplayName</key>
         <string>Allow AirDrop</string>
         <key>PayloadIdentifier</key>
         <string>mil.DISA.APPL-12-002009</string>
