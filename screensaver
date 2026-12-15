@@ -9,3 +9,37 @@ https://developer.apple.com/documentation/devicemanagement/screensaver
 sudo -u computer -H defaults write com.apple.screensaver askForPassword -bool false
 
 sudo -u computer -H defaults write com.apple.screensaver askForPasswordDelay -int 2147483647
+
+
+sudo -u computer -H defaults read com.apple.screensaver askForPasswordDelay
+
+sudo -u computer -H /usr/sbin/sysadminctl -screenLock status
+
+plutil -p /Users/computer/Library/Preferences/com.apple.screensaver.plist
+
+
+sudo -u computer -H defaults -currentHost write com.apple.screensaver idleTime -int 600
+
+
+---------------------------------------------------------------------------------------------------------------
+
+
+plutil -p /Users/computer/Library/Preferences/com.apple.loginwindow.plist
+
+plutil -p /Users/computer/Library/Preferences/loginwindow.plist
+
+plutil -p "/Library/Preferences/com.apple.loginwindow.plist"
+
+plutil -p "/Library/Managed Preferences/com.apple.loginwindow.plist"
+
+defaults read /Library/Preferences/com.apple.loginwindow autoLoginUser
+
+
+plutil -replace autoLoginUser -string "computer" "/Library/Preferences/com.apple.loginwindow.plist"
+
+plutil -insert autoLoginUser -string "computer" "/Library/Preferences/com.apple.loginwindow.plist"
+
+plutil -p "/Library/Preferences/com.apple.loginwindow.plist"
+
+
+---------------------------------------------------------------------------------------------------------------
