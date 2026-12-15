@@ -19,17 +19,6 @@ https://support.apple.com/en-us/103229
 -----------------------------------------------------------------------------------------------------------------------------
 
 
-
-scrub in on en0 all fragment reassemble
-
-scrub in all fragment reassemble
-
-
------------------------------------------------------------------------------------------------------------------------------
-
-
-
-
 # Default deny all in, allow all out with state
 block in all
 pass out all keep state
@@ -298,9 +287,43 @@ rm -f /tmp/dummynet_block.conf
 -----------------------------------------------------------------------------------------------------------------------------
 
 
-block in  log from 17.0.0.0/8 to any
+scrub in on en0 all fragment reassemble
 
-block out log from any to 17.0.0.0/8
+scrub in all fragment reassemble
+
+antispoof for lo0
+
+antispoof for gif0
+
+antispoof for stf0
+
+antispoof for en0
+
+antispoof for en1
+
+antispoof for bridge0
+
+antispoof for p2p0
+
+antispoof for awdl0
+
+antispoof for llw0
+
+antispoof for utun3
+
+antispoof for utun4
+
+antispoof for utun5
+
+
+block in quick proto tcp flags S/SA
+
+block in quick proto tcp flags S/FSRPAUEW
+
+block in quick proto tcp flags FPU/FSRPAUEW
+
+block in quick proto tcp flags FPU/FPAU
+
 
 block in  log from 17.0.0.0/8
 
@@ -315,6 +338,7 @@ block in quick from 17.0.0.0/8
 block out quick to 17.0.0.0/8
 
 block in log quick proto tcp all flags S/SA
+
 
 # Block lo0
 
