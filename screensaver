@@ -1,0 +1,9 @@
+
+https://github.com/apple/device-management/blob/release/mdm/profiles/com.apple.screensaver.yaml
+
+
+---------------------------------------------------------------------------------------------------------------
+
+sudo -u computer -H defaults write com.apple.screensaver askForPassword -bool false
+
+sudo -u computer -H defaults write com.apple.screensaver askForPasswordDelay -int 2147483647
