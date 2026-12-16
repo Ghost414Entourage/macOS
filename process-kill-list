@@ -1,0 +1,89 @@
+(
+    umask 077
+
+    killfile="$HOME/.process-kill-list"
+    stopfile="$HOME/.process-kill-list.stop"
+    lockdir="$HOME/.process-kill-list.running"
+
+    touch "$killfile"
+
+    start_watcher() {
+
+        if mkdir "$lockdir" 2>/dev/null; then
+
+            rm -f "$stopfile"
+
+            nohup /bin/sh -c '
+                killfile="$1"
+                stopfile="$2"
+                lockdir="$3"
+
+                trap "rmdir \"\$lockdir\" 2>/dev/null" 0
+
+                while [ ! -f "$stopfile" ]; do
+
+                    while IFS= read -r path; do
+
+                        [ -f "$stopfile" ] && break
+                        [ -z "$path" ] && continue
+
+                        pattern=$(printf "%s\n" "$path" |
+                            sed "s/[][\\.^\$*+?(){}|]/\\\\&/g")
+
+                        pkill -9 -f "^${pattern}([[:space:]]|$)" 2>/dev/null
+
+                    done < "$killfile"
+
+                    sleep 1
+
+                done
+
+            ' watcher "$killfile" "$stopfile" "$lockdir" \
+                </dev/null >/dev/null 2>&1 &
+
+        fi
+
+    }
+
+    ps -axo pid=,comm= | while read -r pid cmd; do
+
+        [ "$pid" = "$$" ] && continue
+
+        [ "$pid" = "$PPID" ] && continue
+
+        threads=$(ps -M -p "$pid" 2>/dev/null | wc -l | tr -d ' ')
+
+        threads=$((threads > 0 ? threads - 1 : 0))
+
+        printf '%s\t%s\t%s\n' "$threads" "$pid" "$cmd"
+
+    done | sort -rn | while IFS="$(printf '\t')" read -r threads pid cmd; do
+
+        printf "\nPID: %s\nProcess: %s\nThreads: %s\nRun pkill -9? [y/N] " "$pid" "$cmd" "$threads" > /dev/tty
+
+        read -r ans < /dev/tty || break
+
+        case "$ans" in
+
+            y|Y)
+
+                echo "Requested pkill for PID $pid"
+
+                grep -Fqx -e "$cmd" "$killfile" ||
+                    printf '%s\n' "$cmd" >> "$killfile"
+
+                start_watcher
+
+                ;;
+
+            *)
+
+                echo "Skipped $pid"
+
+                ;;
+
+        esac
+
+    done
+
+)
