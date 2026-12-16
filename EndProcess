@@ -4,6 +4,12 @@ touch "$HOME/.process-kill-watch/stop"
 cat "$HOME/.process-kill-watch/targets"
 
 
+: > "$HOME/.process-kill-watch/targets"
+
+
+: > "$HOME/.process-kill-list"
+
+
 ------------------------------------------------
 
 
