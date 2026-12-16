@@ -4,7 +4,15 @@ sudo route -n add default "gatewayip"
 
 sudo route -n add -static default 192.168.1.1
 
+sudo route -n add -static -host example.com 192.168.1.1
 
+route -n get example.com
+
+dig +short example.com A
+
+sudo route -n add -static -host 10.20.30.40 192.168.1.1
+
+route -n get 10.20.30.40
 
 route -n get default
 
