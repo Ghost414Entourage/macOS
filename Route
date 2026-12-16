@@ -38,5 +38,23 @@ nettop -n -m tcp
 
 nettop -n -m udp
 
+sudo route -n add -net 8.8.8.0/24 192.168.1.1
+
+route -n get 8.8.8.8
+
+dig @8.8.8.8 google.com
+
+sudo route -n add -net 142.250.0.0/15 192.168.1.1
+
+dig +short www.google.com A
+
+route -n get www.google.com
+
+curl -4 -s -o /dev/null -w '%{remote_ip}\n' https://www.google.com
+
+curl -4 -s -o /dev/null -w 'Source: %{local_ip}\nDestination: %{remote_ip}\n' https://www.google.com
+
+route -n get $(curl -4 -s -o /dev/null -w '%{remote_ip}' https://www.google.com)
+
 
 
