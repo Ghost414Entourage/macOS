@@ -2,6 +2,10 @@ sudo route -n flush
 
 sudo route -n add default "gatewayip"
 
+sudo route -n add -static default 192.168.1.1
+
+
+
 route -n get default
 
 netstat -rn -f inet
