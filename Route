@@ -56,5 +56,5 @@ curl -4 -s -o /dev/null -w 'Source: %{local_ip}\nDestination: %{remote_ip}\n' ht
 
 route -n get $(curl -4 -s -o /dev/null -w '%{remote_ip}' https://www.google.com)
 
-
+sudo route -n add -net www.google.com 192.168.1.1
 
