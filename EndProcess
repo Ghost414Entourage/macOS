@@ -1,0 +1,14 @@
+touch "$HOME/.process-kill-watch/stop"
+
+
+cat "$HOME/.process-kill-watch/targets"
+
+
+------------------------------------------------
+
+
+if [ -d "$HOME/.process-kill-watch/running" ]; then
+    echo "Watcher active"
+else
+    echo "Watcher stopped"
+fi
