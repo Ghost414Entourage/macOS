@@ -34,3 +34,19 @@ cat "$HOME/.process-kill-list"
 
 nano "$HOME/.process-kill-list"
 
+
+
+
+
+
+if [ -d "$HOME/.process-kill-list.running" ]; then
+    echo "Watcher running"
+else
+    echo "Watcher stopped"
+fi
+
+
+
+
+pgrep -fl 'watcher.*\.process-kill-list'
+
