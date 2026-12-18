@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>PayloadType</key>
+            <string>com.apple.screensaver.user</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>PayloadIdentifier</key>
+            <string>org.example.macos.screensaver.user.settings</string>
+            <key>PayloadUUID</key>
+            <string>ED01FA11-74B5-4D67-99C2-B1B26432207F</string>
+            <key>PayloadDisplayName</key>
+            <string>User Screen Saver Settings</string>
+            <key>modulePath</key>
+            <string>/System/Library/Screen Savers/Drift.saver</string>
+            <key>moduleName</key>
+            <string>Drift</string>
+            <key>idleTime</key>
+            <integer>7200</integer>
+        </dict>
+    </array>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+    <key>PayloadIdentifier</key>
+    <string>org.example.macos.screensaver.user</string>
+    <key>PayloadUUID</key>
+    <string>BDB8C248-67C5-4F40-891D-74B56B823F60</string>
+    <key>PayloadDisplayName</key>
+    <string>User Screen Saver Policy</string>
+    <key>PayloadScope</key>
+    <string>User</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+</dict>
+</plist>
