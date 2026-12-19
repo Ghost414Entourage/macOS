@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>PayloadContent</key>
+    <array>
+        <dict>
+            <key>DNSSettings</key>
+            <dict>
+                <key>DNSProtocol</key>
+                <string>HTTPS</string>
+                <key>ServerAddresses</key>
+                <array>
+                    <string>2001:4860:4860::8888</string>
+                    <string>2001:4860:4860::8844</string>
+                    <string>8.8.8.8</string>
+                    <string>8.8.4.4</string>
+                </array>
+                <key>ServerURL</key>
+                <string>https://dns.google/dns-query</string>
+            </dict>
+            <key>PayloadDescription</key>
+            <string>Configures device to use Google 8.8.8.8 Encrypted DNS over HTTPS</string>
+            <key>PayloadDisplayName</key>
+            <string>Google 8.8.8.8 Encrypted DNS over HTTPS</string>
+            <key>PayloadIdentifier</key>
+            <string>com.apple.dnsSettings.managed.7e6c3a91-8b24-4f65-a912-3d8e5b7c204f</string>
+            <key>PayloadType</key>
+            <string>com.apple.dnsSettings.managed</string>
+            <key>PayloadUUID</key>
+            <string>7E6C3A91-8B24-4F65-A912-3D8E5B7C204F</string>
+            <key>PayloadVersion</key>
+            <integer>1</integer>
+            <key>ProhibitDisablement</key>
+            <false/>
+        </dict>
+    </array>
+    <key>PayloadDescription</key>
+    <string>Configures device to use Google 8.8.8.8 over HTTPS
+Operated by Google LLC.
+Server location: 🌐 Global.
+Filtering: no</string>
+    <key>PayloadDisplayName</key>
+    <string>Google 8.8.8.8 Encrypted DNS over HTTPS</string>
+    <key>PayloadIdentifier</key>
+    <string>com.google.dns.default-https</string>
+    <key>PayloadRemovalDisallowed</key>
+    <false/>
+    <key>PayloadScope</key>
+    <string>System</string>
+    <key>PayloadType</key>
+    <string>Configuration</string>
+    <key>PayloadUUID</key>
+    <string>B4F829D3-6A17-4C82-9E53-1F7D8A602B45</string>
+    <key>PayloadVersion</key>
+    <integer>1</integer>
+</dict>
+</plist>
