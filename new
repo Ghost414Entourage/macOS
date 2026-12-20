@@ -181,13 +181,6 @@
 
     fi
 
-    if [ "$(id -u)" = "0" ]; then
-
-        printf '\nRun from your normal user account without sudo.\n'
-        exit 1
-
-    fi
-
     printf '\nMatching processes will be repeatedly force-quit.\n'
     printf 'Unsaved work may be lost.\n'
 
