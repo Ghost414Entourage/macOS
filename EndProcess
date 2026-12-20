@@ -67,3 +67,5 @@ open -R "$HOME/.process-kill-list"
 touch "$HOME/.process-kill-list.stop"
 
 cat "$HOME/.process-kill-list"
+
+nano "$HOME/.process-kill-list"
