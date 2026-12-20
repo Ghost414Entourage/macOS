@@ -60,3 +60,4 @@ cat "$HOME/.process-kill-list"
 
 touch ~/.process-kill-list
 
+echo "$HOME/.process-kill-list"
