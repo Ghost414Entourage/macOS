@@ -63,3 +63,7 @@ touch ~/.process-kill-list
 echo "$HOME/.process-kill-list"
 
 open -R "$HOME/.process-kill-list"
+
+touch "$HOME/.process-kill-list.stop"
+
+cat "$HOME/.process-kill-list"
