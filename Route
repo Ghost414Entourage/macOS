@@ -58,27 +58,7 @@ route -n get $(curl -4 -s -o /dev/null -w '%{remote_ip}' https://www.google.com)
 
 sudo route -n add -net www.google.com 192.168.1.1
 
-sudo tcpdump -i pktap,all -nn -Q in 'tcp or udp'
 
-sudo tcpdump -i en0 -nn -Q in 'tcp or udp'
-
-sudo tcpdump -i pktap,all -nn -k INPD -Q 'dir=in' 'tcp or udp'
-
-sudo tcpdump -i pktap,all -nn -k INPD -Q 'dir=in'
-
-sudo tcpdump -i pktap,all -nn -k INPD -Q 'dir=out'
-
-# Incoming
-sudo tcpdump -i en0 -nn -Q in
-
-# Outgoing
-sudo tcpdump -i en0 -nn -Q out
-
-# Incoming
-sudo tcpdump -i pktap,all -nn -k A -vvv -s 0 -XX -Q 'dir=in'
-
-# Outgoing
-sudo tcpdump -i pktap,all -nn -k A -vvv -s 0 -XX -Q 'dir=out'
 
 sudo nettop -n -d -J bytes_in
 
