@@ -50,3 +50,13 @@ fi
 
 pgrep -fl 'watcher.*\.process-kill-list'
 
+
+
+touch "$HOME/.process-kill-list"
+
+ls -la "$HOME/.process-kill-list"
+
+cat "$HOME/.process-kill-list"
+
+touch ~/.process-kill-list
+
