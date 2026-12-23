@@ -13,6 +13,7 @@ curl -fsSL "$URL" | awk '
 
 $1 ~ /^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\/[0-9]+$/ {
     print "block drop in quick from " $1 " to any"
+    print "block drop out quick from any to " $1
 }
 ' > "$TMP"
 
