@@ -34,7 +34,7 @@ cat "$HOME/.process-kill-list"
 
 nano "$HOME/.process-kill-list"
 
-
+touch "/Users/computer/documents/.process-kill-list.stop"
 
 
 
