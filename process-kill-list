@@ -1,9 +1,9 @@
 (
     umask 077
 
-    killfile="$HOME/.process-kill-list"
-    stopfile="$HOME/.process-kill-list.stop"
-    lockdir="$HOME/.process-kill-list.running"
+    killfile="/Users/computer/documents/.process-kill-list"
+    stopfile="/Users/computer/documents/.process-kill-list.stop"
+    lockdir="/Users/computer/documents/.process-kill-list.running"
 
     touch "$killfile"
 
