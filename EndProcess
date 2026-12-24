@@ -13,10 +13,10 @@ cat "$HOME/.process-kill-watch/targets"
 ------------------------------------------------
 
 
-if [ -d "$HOME/.process-kill-watch/running" ]; then
-    echo "Watcher active"
+if [ -d "/Users/computer/documents/.process-kill-list.running" ]; then
+    echo "Watcher is running"
 else
-    echo "Watcher stopped"
+    echo "Watcher is stopped"
 fi
 
 
