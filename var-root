@@ -1,3 +1,33 @@
 https://hacktricks.wiki/en/macos-hardening/macos-auto-start-locations.html
 
+---------------------------------------------------------------------------------
+
+/var/root/library/preferences 
+
+----------------------------------------------------------------------------------
+
+
+sudo find /var/root/Library/Preferences -type f -name '*.plist' -exec plutil -convert xml1 {} \;
+
+
+sudo defaults write /var/root/Library/Preferences/com.apple.airplay p2pAllow -bool false
+
+
+sudo defaults read /var/root/Library/Preferences/com.apple.airplay p2pAllow
+
+
+sudo /usr/libexec/PlistBuddy -c "Set :p2pAllow false" /var/root/Library/Preferences/com.apple.airplay.plist
+
+
+sudo /usr/libexec/PlistBuddy -c "Print :p2pAllow" /var/root/Library/Preferences/com.apple.airplay.plist
+
+
+sudo plutil -replace p2pAllow -bool NO /var/root/Library/Preferences/com.apple.airplay.plist
+
+
+sudo plutil -extract p2pAllow raw /var/root/Library/Preferences/com.apple.airplay.plist
+
+
+----------------------------------------------------------------------------------------------------------------------------------
+
 
