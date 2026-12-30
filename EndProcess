@@ -69,3 +69,11 @@ touch "$HOME/.process-kill-list.stop"
 cat "$HOME/.process-kill-list"
 
 nano "$HOME/.process-kill-list"
+
+
+----------------------------------------------------------
+
+./process-killer.sh stop
+
+./process-killer.sh status
+
