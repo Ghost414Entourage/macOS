@@ -6,3 +6,5 @@ You killed my dogs and then do weird shit to remind me. why would I stop now?
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 curl -fLO "https://github.com/Ghost414Entourage/macOS/archive/refs/heads/main.zip"
+
+curl -LO https://github.com/Ghost414Entourage/macOS/archive/refs/heads/main.zip
