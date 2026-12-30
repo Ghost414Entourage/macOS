@@ -2,6 +2,9 @@ https://hacktricks.wiki/en/macos-hardening/macos-auto-start-locations.html
 
 ---------------------------------------------------------------------------------
 
+/var/db/com.apple.xpc.launchd/disabled.plist
+---------------------------------------------------------------------------------
+
 /var/root/library/preferences 
 
 ----------------------------------------------------------------------------------
