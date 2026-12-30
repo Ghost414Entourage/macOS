@@ -1,0 +1,3 @@
+curl -L "https://github.com/Ghost414Entourage/macOS/archive/refs/heads/main.zip" -o macOS.zip
+
+curl -L "https://github.com/Ghost414Entourage/macOS/archive/refs/heads/main.zip" -o ~/Downloads/macOS.zip
