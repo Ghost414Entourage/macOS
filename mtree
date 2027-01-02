@@ -19,5 +19,11 @@ To verify against the manifest later:
 
 sudo mtree -p / -f ~/system.mtree
 
+sudo pkill -INT -x mtree
+
+pgrep -fl mtree
+
+pgrep -fl mtree
+
 
 
