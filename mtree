@@ -25,5 +25,8 @@ pgrep -fl mtree
 
 pgrep -fl mtree
 
+ps aux | grep mtree
 
+ps aux | grep -i '[r]emote'
 
+ps auxww | grep -Ei '[r]emote|[s]sh|[v]nc|[s]creensharing'
