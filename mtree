@@ -1,0 +1,23 @@
+To generate an mtree manifest of your entire macOS filesystem:
+
+sudo mtree -c -w -p / > ~/system.mtree 2> ~/system.mtree.errors
+
+--------------------------------------------------------------------
+
+
+To include file hashes, extended attributes, and ACL digests:
+
+
+sudo mtree -c -w -K sha1digest,xattrsdigest,acldigest -p / > ~/system.mtree 2> ~/system.mtree.errors
+
+
+--------------------------------------------------------------------
+
+
+To verify against the manifest later:
+
+
+sudo mtree -p / -f ~/system.mtree
+
+
+
